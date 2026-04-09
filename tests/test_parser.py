@@ -1,0 +1,254 @@
+from monitor import parser
+
+_MOCK_SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>is_delta</key><true/>
+<key>elapsed_ns</key><integer>1002396041</integer>
+<key>hw_model</key><string>Mac15,12</string>
+<key>kern_osversion</key><string>24G419</string>
+<key>kern_bootargs</key><string></string>
+<key>kern_boottime</key><integer>1775761321</integer>
+<key>timestamp</key><date>2026-04-09T22:27:41Z</date>
+<key>gpu</key>
+<dict>
+<key>freq_hz</key><real>507.588</real>
+<key>idle_ns</key><integer>988533625</integer>
+<key>idle_ratio</key><real>0.984753</real>
+<key>dvfm_states</key>
+<array>
+<dict>
+<key>freq</key><integer>338</integer>
+<key>used_ns</key><integer>10058541</integer>
+<key>used_ratio</key><real>0.0100201</real>
+</dict>
+<dict>
+<key>freq</key><integer>618</integer>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>freq</key><integer>796</integer>
+<key>used_ns</key><integer>3789666</integer>
+<key>used_ratio</key><real>0.00377517</real>
+</dict>
+<dict>
+<key>freq</key><integer>836</integer>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>freq</key><integer>928</integer>
+<key>used_ns</key><integer>1457666</integer>
+<key>used_ratio</key><real>0.00145209</real>
+</dict>
+<dict>
+<key>freq</key><integer>952</integer>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>freq</key><integer>1056</integer>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>freq</key><integer>1053</integer>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>freq</key><integer>1170</integer>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>freq</key><integer>1152</integer>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>freq</key><integer>1278</integer>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>freq</key><integer>1204</integer>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>freq</key><integer>1338</integer>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+</array>
+<key>sw_requested_state</key>
+<array>
+<dict>
+<key>sw_req_state</key><string>P1</string>
+<key>used_ns</key><integer>9910125</integer>
+<key>used_ratio</key><real>0.647472</real>
+</dict>
+<dict>
+<key>sw_req_state</key><string>P2</string>
+<key>used_ns</key><integer>74708</integer>
+<key>used_ratio</key><real>0.00488102</real>
+</dict>
+<dict>
+<key>sw_req_state</key><string>P3</string>
+<key>used_ns</key><integer>5247333</integer>
+<key>used_ratio</key><real>0.342831</real>
+</dict>
+<dict>
+<key>sw_req_state</key><string>P4</string>
+<key>used_ns</key><integer>73708</integer>
+<key>used_ratio</key><real>0.00481569</real>
+</dict>
+<dict>
+<key>sw_req_state</key><string>P5</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_req_state</key><string>P6</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_req_state</key><string>P7</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_req_state</key><string>P8</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_req_state</key><string>P9</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_req_state</key><string>P10</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_req_state</key><string>P11</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_req_state</key><string>P12</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_req_state</key><string>P13</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+</array>
+<key>sw_state</key>
+<array>
+<dict>
+<key>sw_state</key><string>SW_P1</string>
+<key>used_ns</key><integer>10058541</integer>
+<key>used_ratio</key><real>0.0100097</real>
+</dict>
+<dict>
+<key>sw_state</key><string>SW_P2</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_state</key><string>SW_P3</string>
+<key>used_ns</key><integer>3789666</integer>
+<key>used_ratio</key><real>0.00377125</real>
+</dict>
+<dict>
+<key>sw_state</key><string>SW_P4</string>
+<key>used_ns</key><integer>1457666</integer>
+<key>used_ratio</key><real>0.00145058</real>
+</dict>
+<dict>
+<key>sw_state</key><string>SW_P5</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_state</key><string>SW_P6</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_state</key><string>SW_P7</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_state</key><string>SW_P8</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_state</key><string>SW_P9</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_state</key><string>SW_P10</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_state</key><string>SW_P11</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_state</key><string>SW_P12</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+<dict>
+<key>sw_state</key><string>SW_P13</string>
+<key>used_ns</key><integer>0</integer>
+<key>used_ratio</key><real>0</real>
+</dict>
+</array>
+<key>idle_ns</key><integer>988533625</integer>
+<key>idle_ratio</key><real>0.984753</real>
+<key>gpu_energy</key><integer>38</integer>
+</dict>
+<key>processor</key>
+<dict>
+    <key>clusters</key>
+    <array>
+        <dict>
+            <key>name</key><string>E-Cluster</string>
+            <key>idle_ratio</key><real>0.85</real>
+        </dict>
+        <dict>
+            <key>name</key><string>P-Cluster</string>
+            <key>idle_ratio</key><real>0.72</real>
+        </dict>
+    </array>
+    <key>ane_power</key><real>150.0</real>
+</dict>
+</dict>
+</plist>"""
+
+def test_parsing_mini_gpu_sample():
+    data_object = parser.parse(
+        _MOCK_SAMPLE.encode(),
+        model_name="llama3.2",
+        backend="mlx",
+        chip="M3 Pro",
+        unified_memory_gb=36.0,
+    )
+    print(type(data_object))
+    print(data_object)
