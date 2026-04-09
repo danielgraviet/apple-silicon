@@ -242,6 +242,7 @@ _MOCK_SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
 </dict>
 </plist>"""
 
+
 def test_parsing_mini_gpu_sample():
     data_object = parser.parse(
         _MOCK_SAMPLE.encode(),
